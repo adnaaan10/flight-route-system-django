@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Q3: Find the Shortest Node Based on Duration Between Two Airports</h2>
+<p>Enter two nodes to find the shortest path between them.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <input name="start" placeholder="Start">
+    <input name="end" placeholder="End">
+    <button>Find</button>
+</form>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+<p><b>Shortest Segment:</b> {{ result }}</p>
+<p><b>Distance:</b> {{ distance }} km</p>
+{% endif %}
+
+{% endblock %}
